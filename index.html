@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NDN Sentinel — Lightweight Linux EDR for AI Infrastructure</title>
+<meta name="description" content="Real-time endpoint detection and response for Linux servers. 14MB footprint. 20 detection types. Built for GPU and AI infrastructure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#06080C;--bg2:#0C1018;--card:#111824;--card-h:#162030;--border:#1A2540;--t1:#E8ECF4;--t2:#7A839B;--t3:#4A5568;--blue:#3B82F6;--cyan:#06B6D4;--red:#EF4444;--orange:#F59E0B;--green:#22C55E}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--t1);overflow-x:hidden;line-height:1.6}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0}
+.grid-bg{position:fixed;inset:0;background-image:linear-gradient(rgba(59,130,246,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,0.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0}
+.c{max-width:1200px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 0;background:rgba(6,8,12,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+nav .c{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-i{width:36px;height:36px;background:linear-gradient(135deg,var(--blue),var(--cyan));border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:16px;color:#fff}
+.logo-t{font-weight:700;font-size:18px;color:var(--t1);letter-spacing:-0.02em}
+.nav-r{display:flex;align-items:center;gap:32px}
+.nav-r a{color:var(--t2);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
+.nav-r a:hover{color:var(--t1)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 24px;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;border:none;border-radius:8px;font-family:'Outfit',sans-serif;font-weight:600;font-size:14px;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(59,130,246,0.3)}
+.btn2{display:inline-flex;align-items:center;gap:8px;padding:10px 24px;background:0;color:var(--t1);border:1px solid var(--border);border-radius:8px;font-family:'Outfit',sans-serif;font-weight:600;font-size:14px;text-decoration:none;cursor:pointer;transition:all .2s}
+.btn2:hover{border-color:var(--blue);background:rgba(59,130,246,0.05)}
+.hero{padding:160px 0 100px;text-align:center;position:relative}
+.hero-glow{position:absolute;top:80px;left:50%;transform:translateX(-50%);width:800px;height:400px;background:radial-gradient(ellipse,rgba(59,130,246,0.08) 0%,transparent 70%);pointer-events:none}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);border-radius:100px;font-size:13px;font-weight:500;color:var(--blue);margin-bottom:32px;animation:fu .6s ease}
+.pulse{width:8px;height:8px;background:var(--green);border-radius:50%;animation:pu 2s infinite}
+@keyframes pu{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{font-size:clamp(40px,6vw,72px);font-weight:800;line-height:1.05;letter-spacing:-0.03em;margin-bottom:24px;animation:fu .6s ease .1s both}
+.grad{background:linear-gradient(135deg,var(--blue),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:clamp(16px,2vw,20px);color:var(--t2);max-width:640px;margin:0 auto 40px;line-height:1.6;animation:fu .6s ease .2s both}
+.hero-btns{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:60px;animation:fu .6s ease .3s both}
+@keyframes fu{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;max-width:900px;margin:0 auto 40px;animation:fu .6s ease .4s both}
+.stat{background:var(--card);padding:28px 20px;text-align:center}
+.stat-v{font-family:'JetBrains Mono',monospace;font-size:32px;font-weight:700;color:var(--cyan);margin-bottom:4px}
+.stat-l{font-size:13px;color:var(--t2);font-weight:500}
+.term-s{padding:40px 0 100px}
+.term{max-width:720px;margin:0 auto;background:#0D1117;border:1px solid var(--border);border-radius:12px;overflow:hidden;animation:fu .6s ease .5s both}
+.term-h{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#161B22;border-bottom:1px solid var(--border)}
+.dot{width:12px;height:12px;border-radius:50%}.dot-r{background:#FF5F56}.dot-y{background:#FFBD2E}.dot-g{background:#27C93F}
+.term-t{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--t3);margin-left:8px}
+.term-b{padding:20px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.8}
+.term-b .p{color:var(--green)}.term-b .cmd{color:var(--t1)}.term-b .o{color:var(--t2)}.term-b .hi{color:var(--cyan)}.term-b .w{color:var(--orange)}.term-b .cr{color:var(--red)}
+section.feat{padding:100px 0}
+.sl{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.15em;color:var(--blue);margin-bottom:16px}
+.st{font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-0.03em;margin-bottom:16px;line-height:1.1}
+.ss{font-size:17px;color:var(--t2);max-width:560px;margin-bottom:60px;line-height:1.6}
+.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.fc{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:32px 28px;transition:all .3s}
+.fc:hover{background:var(--card-h);border-color:rgba(59,130,246,0.3);transform:translateY(-4px)}
+.fi{width:44px;height:44px;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:20px}
+.fc h3{font-size:17px;font-weight:700;margin-bottom:8px;letter-spacing:-0.01em}
+.fc p{font-size:14px;color:var(--t2);line-height:1.6}
+section.comp{padding:100px 0}
+.ct{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--border);border-radius:12px;overflow:hidden;max-width:800px}
+.ct thead th{background:var(--card);padding:16px 24px;text-align:left;font-size:14px;font-weight:600;color:var(--t2);border-bottom:1px solid var(--border)}
+.ct thead th:last-child{color:var(--cyan)}
+.ct tbody td{padding:14px 24px;font-size:14px;border-bottom:1px solid var(--border);background:var(--bg2)}
+.ct tbody tr:last-child td{border-bottom:none}
+.ct tbody td:first-child{color:var(--t2);font-weight:500}
+.bad{color:var(--red)}.good{color:var(--green);font-weight:600}
+section.thr{padding:100px 0}
+.tg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tt{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px 20px;font-size:14px;font-weight:500;display:flex;align-items:center;gap:10px;transition:all .2s}
+.tt:hover{border-color:rgba(59,130,246,0.3);background:var(--card-h)}
+.td{width:8px;height:8px;border-radius:50%}.td-c{background:var(--red)}.td-h{background:var(--orange)}
+section.cta-s{padding:100px 0 120px;text-align:center}
+.cta-b{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:60px 40px;position:relative;overflow:hidden}
+.cta-b::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(135deg,var(--blue),var(--cyan))}
+.cta-b h2{font-size:clamp(24px,3vw,36px);font-weight:800;letter-spacing:-0.03em;margin-bottom:16px}
+.cta-b p{color:var(--t2);font-size:17px;max-width:500px;margin:0 auto 32px;line-height:1.6}
+.cta-btns{display:flex;align-items:center;justify-content:center;gap:16px}
+footer{padding:40px 0;border-top:1px solid var(--border);text-align:center}
+footer p{font-size:13px;color:var(--t3)}
+@media(max-width:768px){.stats{grid-template-columns:repeat(2,1fr)}.fg{grid-template-columns:1fr}.tg{grid-template-columns:repeat(2,1fr)}.nav-r a:not(.btn){display:none}.hero-btns,.cta-btns{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<nav><div class="c">
+<a href="#" class="logo"><div class="logo-i">N</div><span class="logo-t">NDN Sentinel</span></a>
+<div class="nav-r">
+<a href="#features">Features</a>
+<a href="#comparison">Compare</a>
+<a href="#threats">Detection</a>
+<a href="https://github.com/phayes00/ndn-sentinel" target="_blank">GitHub</a>
+<a href="mailto:ndnsentinel@gmail.com" class="btn">Request Demo</a>
+</div>
+</div></nav>
+
+<section class="hero"><div class="hero-glow"></div><div class="c">
+<div class="badge"><span class="pulse"></span>Protecting production infrastructure now</div>
+<h1>Endpoint protection<br><span class="grad">without the overhead.</span></h1>
+<p class="hero-sub">NDN Sentinel is a lightweight Linux EDR that detects threats in real time at 14MB of memory. Built for GPU clouds, AI platforms, and compute infrastructure where performance isn't negotiable.</p>
+<div class="hero-btns">
+<a href="mailto:ndnsentinel@gmail.com" class="btn">Request a Demo →</a>
+<a href="https://github.com/phayes00/ndn-sentinel" target="_blank" class="btn2">View on GitHub</a>
+</div>
+</div></section>
+
+<div class="c"><div class="stats">
+<div class="stat"><div class="stat-v">14MB</div><div class="stat-l">Memory Footprint</div></div>
+<div class="stat"><div class="stat-v">20</div><div class="stat-l">Detection Types</div></div>
+<div class="stat"><div class="stat-v">&lt;1s</div><div class="stat-l">Detection Speed</div></div>
+<div class="stat"><div class="stat-v">30s</div><div class="stat-l">Deploy to Protected</div></div>
+</div></div>
+
+<section class="term-s"><div class="c"><div class="term">
+<div class="term-h"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><span class="term-t">ubuntu@prod-gpu-01 ~</span></div>
+<div class="term-b">
+<div><span class="p">$</span> <span class="cmd">curl -sL https://install.ndnsentinel.com | sudo bash</span></div>
+<div><span class="o">▸ Downloading NDN Sentinel Agent v1.3.0...</span></div>
+<div><span class="o">▸ Installing to /opt/ndn-sentinel/...</span></div>
+<div><span class="o">▸ Starting systemd service...</span></div>
+<div><span class="hi">✓ NDN Sentinel Agent v1.3.0 — ACTIVE</span></div>
+<div><span class="hi">✓ 20 detection monitors online</span></div>
+<div><span class="hi">✓ Memory: 14.2MB | CPU: 0.1%</span></div>
+<br>
+<div><span class="w">⚠ 03:25:07 — ALERT: Suspicious Port 4444 Connection</span></div>
+<div><span class="cr">✗ CRITICAL: C2 connection to 211.55.204.203:4444 detected</span></div>
+<div><span class="hi">→ Alert sent. Email notification delivered.</span></div>
+</div>
+</div></div></section>
+
+<section class="feat" id="features"><div class="c">
+<div class="sl">Capabilities</div>
+<h2 class="st">Everything an EDR should be.<br>Nothing it shouldn't.</h2>
+<p class="ss">Real protection without the resource tax. Every feature built for environments where compute matters.</p>
+<div class="fg">
+<div class="fc"><div class="fi">🔍</div><h3>Real-Time Detection</h3><p>20 detection types across process monitoring, network analysis, fileless malware, and process tree anomalies. Sub-second response.</p></div>
+<div class="fc"><div class="fi">⚡</div><h3>14MB Footprint</h3><p>35x lighter than CrowdStrike. Built in Rust for maximum performance with minimum resource consumption. Zero impact on GPU workloads.</p></div>
+<div class="fc"><div class="fi">🚨</div><h3>Instant Alerts</h3><p>Real-time email notifications on critical threats. Your team knows the moment something is wrong — not hours later in a log review.</p></div>
+<div class="fc"><div class="fi">⚔️</div><h3>Auto-Response</h3><p>Malicious processes terminated automatically. Cryptominers, reverse shells, and unauthorized binaries killed before damage spreads.</p></div>
+<div class="fc"><div class="fi">🛡️</div><h3>Self-Protection</h3><p>Anti-tamper and anti-debug capabilities. The agent protects itself from being disabled or modified by attackers.</p></div>
+<div class="fc"><div class="fi">🏢</div><h3>Multi-Tenant</h3><p>Per-organization data isolation, team management, and role-based access. Built for SaaS from day one.</p></div>
+<div class="fc"><div class="fi">📦</div><h3>One-Command Deploy</h3><p>Single curl command installs the agent as a systemd service. Full protection in under 30 seconds. No dependencies.</p></div>
+<div class="fc"><div class="fi">🔄</div><h3>Auto-Updates</h3><p>Agent checks for and applies updates automatically. Always running the latest detection signatures without manual intervention.</p></div>
+<div class="fc"><div class="fi">📊</div><h3>Full Dashboard</h3><p>Endpoint visibility, alert timelines, threat breakdowns, performance metrics, and team settings — all in one real-time interface.</p></div>
+</div>
+</div></section>
+
+<section class="comp" id="comparison"><div class="c">
+<div class="sl">Why NDN Sentinel</div>
+<h2 class="st">Your servers deserve better.</h2>
+<p class="ss">Legacy EDR wasn't built for modern compute infrastructure. NDN Sentinel was.</p>
+<table class="ct">
+<thead><tr><th></th><th>Legacy EDR</th><th>NDN Sentinel</th></tr></thead>
+<tbody>
+<tr><td>Memory Usage</td><td class="bad">500MB+</td><td class="good">14MB</td></tr>
+<tr><td>CPU Impact</td><td class="bad">2-5%</td><td class="good">&lt; 0.1%</td></tr>
+<tr><td>Deployment Time</td><td class="bad">Hours / Days</td><td class="good">30 seconds</td></tr>
+<tr><td>Linux Native</td><td class="bad">Windows-first port</td><td class="good">Built for Linux</td></tr>
+<tr><td>GPU Workload Impact</td><td class="bad">Measurable latency</td><td class="good">Zero impact</td></tr>
+<tr><td>Pricing</td><td class="bad">$15-50/endpoint/mo</td><td class="good">Startup-friendly</td></tr>
+<tr><td>Multi-Tenant</td><td class="bad">Enterprise only</td><td class="good">Built-in</td></tr>
+</tbody>
+</table>
+</div></section>
+
+<section class="thr" id="threats"><div class="c">
+<div class="sl">Detection Coverage</div>
+<h2 class="st">20 threat types. Zero blind spots.</h2>
+<p class="ss">Every detection type purpose-built for Linux infrastructure threats.</p>
+<div class="tg">
+<div class="tt"><span class="td td-c"></span>Cryptominers</div>
+<div class="tt"><span class="td td-c"></span>Reverse Shells</div>
+<div class="tt"><span class="td td-c"></span>C2 Connections</div>
+<div class="tt"><span class="td td-c"></span>Fileless Malware</div>
+<div class="tt"><span class="td td-c"></span>Process Injection</div>
+<div class="tt"><span class="td td-c"></span>Web Shells</div>
+<div class="tt"><span class="td td-c"></span>Rootkit Indicators</div>
+<div class="tt"><span class="td td-c"></span>Deleted Binaries</div>
+<div class="tt"><span class="td td-h"></span>LD_PRELOAD Hijacking</div>
+<div class="tt"><span class="td td-h"></span>Shared Memory Exec</div>
+<div class="tt"><span class="td td-h"></span>Suspicious Exec Paths</div>
+<div class="tt"><span class="td td-h"></span>Inline Script Attacks</div>
+<div class="tt"><span class="td td-h"></span>Deep Process Chains</div>
+<div class="tt"><span class="td td-h"></span>Orphaned Processes</div>
+<div class="tt"><span class="td td-h"></span>Privilege Escalation</div>
+<div class="tt"><span class="td td-h"></span>Container Escapes</div>
+<div class="tt"><span class="td td-h"></span>Suspicious DNS</div>
+<div class="tt"><span class="td td-h"></span>Port Scanning</div>
+<div class="tt"><span class="td td-h"></span>SSH Brute Force</div>
+<div class="tt"><span class="td td-h"></span>Tunneling Tools</div>
+</div>
+</div></section>
+
+<section class="cta-s"><div class="c"><div class="cta-b">
+<h2>Ready to protect your infrastructure?</h2>
+<p>Deploy NDN Sentinel in 30 seconds. See threats you didn't know existed. No contracts, no bloat.</p>
+<div class="cta-btns">
+<a href="mailto:ndnsentinel@gmail.com" class="btn">Request a Demo →</a>
+<a href="https://github.com/phayes00/ndn-sentinel" target="_blank" class="btn2">View on GitHub</a>
+</div>
+</div></div></section>
+
+<footer><div class="c"><p>© 2026 NDN Innovations. Built in Houston, TX.</p></div></footer>
+</body>
+</html>
